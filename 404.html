@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Page Not Found | Grewdon_GG21</title>
+  <meta name="description" content="That page doesn't exist. Head back to the Grewdon_GG21 links hub." />
+  <meta name="robots" content="noindex" />
+
+  <!-- Icons and assets use absolute paths: this page is served from whatever
+       missing path the visitor requested, so relative paths would break. -->
+  <link rel="icon" type="image/png" href="/icons/favicon-32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="/icons/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Discord Embed Accent Color Bar -->
+  <meta name="theme-color" content="#00F2FE" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="page-links">
+
+  <canvas id="particles-canvas"></canvas>
+  <div class="bg-gradient-overlay"></div>
+
+  <!-- Mobile Sidebar Trigger -->
+  <button class="menu-trigger" id="openSidebar" aria-label="Open Navigation" aria-controls="sidebar" aria-expanded="false">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+  </button>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Permanent Desktop / Slide-out Mobile Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h3>Navigation</h3>
+      <button class="close-btn" id="closeSidebar" aria-label="Close navigation">&times;</button>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="/index.html" class="nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+        Links
+      </a>
+      <a href="/friends.html" class="nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        Friends
+      </a>
+      <a href="/games.html" class="nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4m-2-2v4"/><circle cx="15" cy="11" r="1" fill="currentColor"/><circle cx="18" cy="13" r="1" fill="currentColor"/></svg>
+        Games
+      </a>
+      <a href="/stream.html" class="nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        Stream
+      </a>
+      <a href="/pokemon.html" class="nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><circle cx="12" cy="12" r="3"/></svg>
+        Pokémon
+      </a>
+    </nav>
+  </aside>
+
+  <!-- NOT FOUND CONTAINER -->
+  <main class="container">
+    <section class="profile-card">
+      <div class="profile-info">
+        <h1 class="profile-name">404 — Not Found</h1>
+        <span class="profile-handle">@Grewdon_GG21</span>
+        <p class="profile-bio">That page doesn't exist, or it moved. Everything on the site is one click away:</p>
+      </div>
+    </section>
+
+    <div class="links-list">
+      <a href="/index.html" class="link-card">
+        <div class="link-left">
+          <div class="link-details">
+            <span class="link-title">Links Hub</span>
+            <span class="link-subtitle">YouTube, Twitch, Discord and the rest</span>
+          </div>
+        </div>
+        <div class="link-arrow">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+
+      <a href="/stream.html" class="link-card">
+        <div class="link-left">
+          <div class="link-details">
+            <span class="link-title">Live Stream</span>
+            <span class="link-subtitle">Stream schedule in your own timezone</span>
+          </div>
+        </div>
+        <div class="link-arrow">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+
+      <a href="/pokemon.html" class="link-card">
+        <div class="link-left">
+          <div class="link-details">
+            <span class="link-title">Pokémon Teams</span>
+            <span class="link-subtitle">Grewdon's team and the full roster</span>
+          </div>
+        </div>
+        <div class="link-arrow">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+    </div>
+
+    <footer>
+      <p>© <span id="year"></span> Grewdon_GG21 • Hosted on <a href="https://pages.github.com" target="_blank">GitHub Pages</a></p>
+    </footer>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
