@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Meret's Pokémon | Grewdon_GG21</title>
+  <meta name="description" content="Pokémon team and roster showcase for Meret." />
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpg" href="avatars/Grewdon.jpg">
+
+  <!-- Open Graph / Discord Embed Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://grewdon.github.io/meret.html" />
+  <meta property="og:title" content="Meret's Pokémon | Grewdon_GG21" />
+  <meta property="og:description" content="Meret's Pokémon team and collection roster." />
+  <meta property="og:image" content="https://grewdon.github.io/pokemon/meret.webp" />
+
+  <!-- Twitter Card Metadata -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@Grewdon_GG21" />
+  <meta name="twitter:title" content="Meret's Pokémon | Grewdon_GG21" />
+  <meta name="twitter:description" content="Meret's Pokémon team and collection roster." />
+  <meta name="twitter:image" content="https://grewdon.github.io/pokemon/meret.webp" />
+
+  <!-- Discord Embed Accent Color Bar -->
+  <meta name="theme-color" content="#00F2FE" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-pokemon">
+
+  <canvas id="particles-canvas"></canvas>
+  <div class="bg-gradient-overlay"></div>
+
+  <!-- Mobile Sidebar Trigger -->
+  <button class="menu-trigger" id="openSidebar" aria-label="Open Navigation">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+  </button>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Permanent Desktop / Slide-out Mobile Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h3>Navigation</h3>
+      <button class="close-btn" id="closeSidebar">&times;</button>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html" class="nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+        Links
+      </a>
+      <a href="friends.html" class="nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        Friends
+      </a>
+      <a href="games.html" class="nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4m-2-2v4"/><circle cx="15" cy="11" r="1" fill="currentColor"/><circle cx="18" cy="13" r="1" fill="currentColor"/></svg>
+        Games
+      </a>
+      <a href="stream.html" class="nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        Stream
+      </a>
+      <a href="pokemon.html" class="nav-item active">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><circle cx="12" cy="12" r="3"/></svg>
+        Pokémon
+      </a>
+    </nav>
+  </aside>
+
+  <!-- POKÉMON SHOWCASE CONTAINER -->
+  <main class="container">
+    <div class="pokemon-layout-grid">
+
+      <!-- Left Column: Trainer Profile Card -->
+      <section class="trainer-sidebar-card">
+        <div class="trainer-native-img-wrapper">
+          <img src="pokemon/meret.webp" alt="Meret">
+        </div>
+        <div class="trainer-sidebar-info">
+          <span class="trainer-role-badge">Pokémon Trainer</span>
+          <h2 class="trainer-title">Meret</h2>
+          <p class="trainer-bio">Meret's Pokémon team, led by her Tera Grass Meowscarada.</p>
+        </div>
+      </section>
+
+      <!-- Right Column: 6 Main Pokémon Team Grid -->
+      <div class="pokemon-team-column">
+
+        <!-- 1. Meowscarada -->
+        <div class="pokemon-card theme-cyan">
+          <div class="pokemon-header">
+            <div class="poke-sprite-box">
+              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/908.png" alt="Meowscarada" class="fit-contain" />
+            </div>
+            <div class="pokemon-info">
+              <span class="poke-name">Meowscarada</span>
+              <span class="poke-attribute">Tera Grass</span>
+            </div>
+          </div>
+          <div class="game-tags">
+            <span class="game-tag">Grass / Dark</span>
+            <span class="game-tag">Tera Type: Grass</span>
+            <span class="game-tag">Paldea Starter</span>
+          </div>
+        </div>
+
+        <!-- 2. Clodsire -->
+        <div class="pokemon-card theme-amber">
+          <div class="pokemon-header">
+            <div class="poke-sprite-box">
+              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/980.png" alt="Clodsire" class="fit-contain" />
+            </div>
+            <div class="pokemon-info">
+              <span class="poke-name">Clodsire</span>
+            </div>
+          </div>
+          <div class="game-tags">
+            <span class="game-tag">Poison / Ground</span>
+            <span class="game-tag">Paldean Wooper line</span>
+          </div>
+        </div>
+
+        <!-- 3. Archaludon -->
+        <div class="pokemon-card theme-purple">
+          <div class="pokemon-header">
+            <div class="poke-sprite-box">
+              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1018.png" alt="Archaludon" class="fit-contain" />
+            </div>
+            <div class="pokemon-info">
+              <span class="poke-name">Archaludon</span>
+              <span class="poke-attribute">Tera Electric</span>
+            </div>
+          </div>
+          <div class="game-tags">
+            <span class="game-tag">Steel / Dragon</span>
+            <span class="game-tag">Tera Type: Electric</span>
+          </div>
+        </div>
+
+        <!-- 4. Pelipper -->
+        <div class="pokemon-card theme-cyan">
+          <div class="pokemon-header">
+            <div class="poke-sprite-box">
+              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/279.png" alt="Pelipper" class="fit-contain" />
+            </div>
+            <div class="pokemon-info">
+              <span class="poke-name">Pelipper</span>
+            </div>
+          </div>
+          <div class="game-tags">
+            <span class="game-tag">Water / Flying</span>
+            <span class="game-tag">Wingull line</span>
+          </div>
+        </div>
+
+        <!-- 5. Mega Froslass -->
+        <div class="pokemon-card theme-purple">
+          <div class="pokemon-header">
+            <div class="poke-sprite-box">
+              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10285.png" alt="Mega Froslass" class="fit-contain" />
+            </div>
+            <div class="pokemon-info">
+              <span class="poke-name">Mega Froslass</span>
+            </div>
+          </div>
+          <div class="game-tags">
+            <span class="game-tag">Ice / Ghost</span>
+            <span class="game-tag">Mega Evolution</span>
+          </div>
+        </div>
+
+        <!-- 6. Iron Valiant -->
+        <div class="pokemon-card theme-red">
+          <div class="pokemon-header">
+            <div class="poke-sprite-box">
+              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1006.png" alt="Iron Valiant" class="fit-contain" />
+            </div>
+            <div class="pokemon-info">
+              <span class="poke-name">Iron Valiant</span>
+              <span class="poke-attribute">Tera Psychic</span>
+            </div>
+          </div>
+          <div class="game-tags">
+            <span class="game-tag">Fairy / Fighting</span>
+            <span class="game-tag">Tera Type: Psychic</span>
+            <span class="game-tag">Paradox Pokémon</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Additional Pokémon Roster Section Below -->
+    <section class="roster-section">
+      <h2 class="roster-title">Additional Pokémon</h2>
+      <div class="roster-grid">
+
+        <div class="roster-square-card">
+          <div class="roster-sprite-box">
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/936.png" alt="Armarouge" />
+          </div>
+          <span class="roster-poke-nickname">Armarouge</span>
+          <span class="roster-poke-species">Fire / Psychic</span>
+        </div>
+
+        <div class="roster-square-card">
+          <div class="roster-sprite-box">
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1000.png" alt="Gholdengo" />
+          </div>
+          <span class="roster-poke-nickname">Gholdengo</span>
+          <span class="roster-poke-species">Steel / Ghost</span>
+        </div>
+
+        <div class="roster-square-card">
+          <div class="roster-sprite-box">
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1008.png" alt="Miraidon" />
+          </div>
+          <span class="roster-poke-nickname">Miraidon</span>
+          <span class="roster-poke-species">Electric / Dragon</span>
+        </div>
+
+        <div class="roster-square-card">
+          <div class="roster-sprite-box">
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1006.png" alt="Iron Valiant" />
+          </div>
+          <span class="roster-poke-nickname">Iron Valiant</span>
+          <span class="roster-poke-species">Fairy / Fighting</span>
+        </div>
+
+        <div class="roster-square-card">
+          <div class="roster-sprite-box">
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/995.png" alt="Iron Thorns" />
+          </div>
+          <span class="roster-poke-nickname">Iron Thorns</span>
+          <span class="roster-poke-species">Rock / Electric</span>
+        </div>
+
+        <div class="roster-square-card">
+          <div class="roster-sprite-box">
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/994.png" alt="Iron Moth" />
+          </div>
+          <span class="roster-poke-nickname">Iron Moth</span>
+          <span class="roster-poke-species">Fire / Poison</span>
+        </div>
+
+        <div class="roster-square-card">
+          <div class="roster-sprite-box">
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/993.png" alt="Iron Jugulis" />
+          </div>
+          <span class="roster-poke-nickname">Iron Jugulis</span>
+          <span class="roster-poke-species">Dark / Flying</span>
+        </div>
+
+        <div class="roster-square-card">
+          <div class="roster-sprite-box">
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/990.png" alt="Iron Treads" />
+          </div>
+          <span class="roster-poke-nickname">Iron Treads</span>
+          <span class="roster-poke-species">Ground / Steel · Titan</span>
+        </div>
+
+        <div class="roster-square-card">
+          <div class="roster-sprite-box">
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10166.png" alt="Mega Swampert" />
+          </div>
+          <span class="roster-poke-nickname">Mega Swampert</span>
+          <span class="roster-poke-species">Water / Ground</span>
+        </div>
+
+        <div class="roster-square-card">
+          <div class="roster-sprite-box">
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/981.png" alt="Farigiraf" />
+          </div>
+          <span class="roster-poke-nickname">Farigiraf</span>
+          <span class="roster-poke-species">Normal / Psychic</span>
+        </div>
+
+        <div class="roster-square-card">
+          <div class="roster-sprite-box">
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/727.png" alt="Incineroar" />
+          </div>
+          <span class="roster-poke-nickname">Incineroar</span>
+          <span class="roster-poke-species">Fire / Dark</span>
+        </div>
+
+        <div class="roster-square-card">
+          <div class="roster-sprite-box">
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/547.png" alt="Whimsicott" />
+          </div>
+          <span class="roster-poke-nickname">Whimsicott</span>
+          <span class="roster-poke-species">Grass / Fairy</span>
+        </div>
+
+        <div class="roster-square-card">
+          <div class="roster-sprite-box">
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10282.png" alt="Mega Meganium" />
+          </div>
+          <span class="roster-poke-nickname">Mega Meganium</span>
+          <span class="roster-poke-species">Grass</span>
+        </div>
+
+        <div class="roster-square-card">
+          <div class="roster-sprite-box">
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10293.png" alt="Mega Delphox" />
+          </div>
+          <span class="roster-poke-nickname">Mega Delphox</span>
+          <span class="roster-poke-species">Fire / Psychic</span>
+        </div>
+
+        <div class="roster-square-card">
+          <div class="roster-sprite-box">
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10310.png" alt="Mega Lucario Z" />
+          </div>
+          <span class="roster-poke-nickname">Mega Lucario Z</span>
+          <span class="roster-poke-species">Fighting / Steel</span>
+        </div>
+
+        <div class="roster-square-card">
+          <div class="roster-sprite-box">
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10317.png" alt="Mega Magearna" />
+          </div>
+          <span class="roster-poke-nickname">Mega Magearna</span>
+          <span class="roster-poke-species">Steel / Fairy</span>
+        </div>
+
+        <div class="roster-square-card">
+          <div class="roster-sprite-box">
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10136.png" alt="Mega Blastoise" />
+          </div>
+          <span class="roster-poke-nickname">Mega Blastoise</span>
+          <span class="roster-poke-species">Water</span>
+        </div>
+
+        <div class="roster-square-card">
+          <div class="roster-sprite-box">
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10145.png" alt="Shiny Mega Ampharos" />
+          </div>
+          <span class="roster-poke-nickname">Shiny Mega Ampharos</span>
+          <span class="roster-poke-species">Electric</span>
+        </div>
+
+        <div class="roster-square-card">
+          <div class="roster-sprite-box">
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10137.png" alt="Mega Alakazam" />
+          </div>
+          <span class="roster-poke-nickname">Mega Alakazam</span>
+          <span class="roster-poke-species">Psychic</span>
+        </div>
+
+        <div class="roster-square-card">
+          <div class="roster-sprite-box">
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10151.png" alt="Mega Gardevoir" />
+          </div>
+          <span class="roster-poke-nickname">Mega Gardevoir</span>
+          <span class="roster-poke-species">Psychic / Fairy</span>
+        </div>
+
+      </div>
+    </section>
+
+    <footer>
+      <p>© <span id="year"></span> Grewdon_GG21 • Hosted on <a href="https://pages.github.com" target="_blank">GitHub Pages</a></p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
