@@ -177,7 +177,14 @@ body {
   text-decoration: none;
 }
 
-.nav-item:hover, .nav-item.active {
+.nav-item:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-hover);
+}
+
+/* Only the current page keeps the cyan treatment; hover stays a light lift so a
+   tapped item on a touch screen does not keep looking selected. */
+.nav-item.active {
   background: var(--bg-card-hover);
   border-color: var(--accent-primary);
   color: var(--accent-primary);
