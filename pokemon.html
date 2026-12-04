@@ -7,7 +7,10 @@
   <meta name="description" content="Pokémon showcase and team roster for Grewdon_GG21." />
   
   <!-- Favicon -->
-  <link rel="icon" type="image/jpg" href="avatars/Grewdon.jpg">
+  <link rel="icon" type="image/png" href="icons/favicon-32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="icons/icon-192.webp" sizes="192x192">
+  <link rel="apple-touch-icon" href="icons/icon-192.webp">
+  <link rel="manifest" href="site.webmanifest">
 
   <!-- Open Graph / Discord Embed Metadata -->
   <meta property="og:type" content="website" />
@@ -39,7 +42,7 @@
   <div class="bg-gradient-overlay"></div>
 
   <!-- Mobile Sidebar Trigger -->
-  <button class="menu-trigger" id="openSidebar" aria-label="Open Navigation">
+  <button class="menu-trigger" id="openSidebar" aria-label="Open Navigation" aria-controls="sidebar" aria-expanded="false">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
   </button>
 
@@ -49,7 +52,7 @@
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-header">
       <h3>Navigation</h3>
-      <button class="close-btn" id="closeSidebar">&times;</button>
+      <button class="close-btn" id="closeSidebar" aria-label="Close navigation">&times;</button>
     </div>
     <nav class="sidebar-nav">
       <a href="index.html" class="nav-item">
@@ -68,7 +71,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
         Stream
       </a>
-      <a href="pokemon.html" class="nav-item active">
+      <a href="pokemon.html" class="nav-item active" aria-current="page">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><circle cx="12" cy="12" r="3"/></svg>
         Pokémon
       </a>
@@ -227,7 +230,7 @@
 
         <div class="roster-square-card">
           <div class="roster-sprite-box">
-            <img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/197.png" alt=" Umbreon" />
+            <img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/197.png" alt="Umbreon" />
           </div>
           <span class="roster-poke-nickname">Selene</span>
           <span class="roster-poke-species"> Umbreon</span>
@@ -259,7 +262,7 @@
 
         <div class="roster-square-card">
           <div class="roster-sprite-box">
-            <img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10051.png" alt=" Mega Gardevoir" />
+            <img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10051.png" alt="Mega Gardevoir" />
           </div>
           <span class="roster-poke-nickname">Meret</span>
           <span class="roster-poke-species"> Mega Gardevoir</span>
@@ -267,7 +270,7 @@
 
         <div class="roster-square-card">
           <div class="roster-sprite-box">
-            <img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10068.png" alt=" Mega Gallade" />
+            <img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10068.png" alt="Mega Gallade" />
           </div>
           <span class="roster-poke-nickname">Wenenu</span>
           <span class="roster-poke-species"> Mega Gallade</span>
@@ -315,7 +318,7 @@
 
         <div class="roster-square-card">
           <div class="roster-sprite-box">
-            <img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10079.png" alt=" Mega Rayquaza" />
+            <img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10079.png" alt="Mega Rayquaza" />
           </div>
           <span class="roster-poke-nickname">Jupiter</span>
           <span class="roster-poke-species"> Mega Rayquaza</span>
@@ -371,7 +374,7 @@
 
         <div class="roster-square-card">
           <div class="roster-sprite-box">
-            <img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/34.png" alt=" Nidoking" />
+            <img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/34.png" alt="Nidoking" />
           </div>
           <span class="roster-poke-nickname">Pharoah</span>
           <span class="roster-poke-species"> Nidoking</span>
@@ -387,7 +390,7 @@
 
         <div class="roster-square-card">
           <div class="roster-sprite-box">
-            <img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/472.png" alt=" Gliscor" />
+            <img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/472.png" alt="Gliscor" />
           </div>
           <span class="roster-poke-nickname">Charon</span>
           <span class="roster-poke-species"> Gliscor</span>
@@ -427,7 +430,7 @@
 
         <div class="roster-square-card">
           <div class="roster-sprite-box">
-            <img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/625.png" alt=" Bisharp" />
+            <img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/625.png" alt="Bisharp" />
           </div>
           <span class="roster-poke-nickname">Menhit</span>
           <span class="roster-poke-species"> Bisharp</span>
@@ -451,7 +454,7 @@
 
         <div class="roster-square-card">
           <div class="roster-sprite-box">
-            <img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/571.png" alt=" Zoroark" />
+            <img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/571.png" alt="Zoroark" />
           </div>
           <span class="roster-poke-nickname">Kauket</span>
           <span class="roster-poke-species"> Zoroark</span>
@@ -459,7 +462,7 @@
 
         <div class="roster-square-card">
           <div class="roster-sprite-box">
-            <img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/637.png" alt=" Volcarona" />
+            <img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/637.png" alt="Volcarona" />
           </div>
           <span class="roster-poke-nickname">Hathor</span>
           <span class="roster-poke-species"> Volcarona</span>
@@ -467,7 +470,7 @@
 
         <div class="roster-square-card">
           <div class="roster-sprite-box">
-            <img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/549.png" alt=" Liligant" />
+            <img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/549.png" alt="Liligant" />
           </div>
           <span class="roster-poke-nickname">Beset</span>
           <span class="roster-poke-species"> Liligant</span>
@@ -499,7 +502,7 @@
 
         <div class="roster-square-card">
           <div class="roster-sprite-box">
-            <img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/709.png" alt=" Trevenant" />
+            <img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/709.png" alt="Trevenant" />
           </div>
           <span class="roster-poke-nickname">Lost Kin</span>
           <span class="roster-poke-species"> Trevenant</span>
@@ -523,7 +526,7 @@
 
         <div class="roster-square-card">
           <div class="roster-sprite-box">
-            <img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/770.png" alt=" Palossand" />
+            <img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/770.png" alt="Palossand" />
           </div>
           <span class="roster-poke-nickname">Set</span>
           <span class="roster-poke-species"> Palossand</span>
@@ -539,7 +542,7 @@
 
         <div class="roster-square-card">
           <div class="roster-sprite-box">
-            <img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/754.png" alt=" Lurantis" />
+            <img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/754.png" alt="Lurantis" />
           </div>
           <span class="roster-poke-nickname">Nepit</span>
           <span class="roster-poke-species"> Lurantis</span>
@@ -555,7 +558,7 @@
 
         <div class="roster-square-card">
           <div class="roster-sprite-box">
-            <img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10212.png" alt=" Gigantamax Corviknight" />
+            <img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10212.png" alt="Gigantamax Corviknight" />
           </div>
           <span class="roster-poke-nickname">Arthur</span>
           <span class="roster-poke-species"> Gigantamax Corviknight</span>
@@ -579,7 +582,7 @@
 
         <div class="roster-square-card">
           <div class="roster-sprite-box">
-            <img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/870.png" alt=" Falinks" />
+            <img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/870.png" alt="Falinks" />
           </div>
           <span class="roster-poke-nickname">Bringar</span>
           <span class="roster-poke-species"> Falinks</span>
@@ -635,7 +638,7 @@
 
         <div class="roster-square-card">
           <div class="roster-sprite-box">
-            <img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/903.png" alt=" Sneasler" />
+            <img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/903.png" alt="Sneasler" />
           </div>
           <span class="roster-poke-nickname">Zagan</span>
           <span class="roster-poke-species"> Sneasler</span>
