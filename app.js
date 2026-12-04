@@ -5,20 +5,30 @@ document.getElementById('year').textContent = new Date().getFullYear();
 // Mobile Sidebar Toggles
 const sidebar = document.getElementById('sidebar');
 const sidebarOverlay = document.getElementById('sidebarOverlay');
+const sidebarTrigger = document.getElementById('openSidebar');
+const sidebarClose = document.getElementById('closeSidebar');
 
 function toggleSidebar(open) {
+  sidebar.classList.toggle('open', open);
+  sidebarOverlay.classList.toggle('open', open);
+  if (sidebarTrigger) sidebarTrigger.setAttribute('aria-expanded', String(open));
+
+  // Keep keyboard focus with the drawer rather than leaving it behind the overlay.
   if (open) {
-    sidebar.classList.add('open');
-    sidebarOverlay.classList.add('open');
-  } else {
-    sidebar.classList.remove('open');
-    sidebarOverlay.classList.remove('open');
+    sidebarClose.focus();
+  } else if (sidebarTrigger) {
+    sidebarTrigger.focus();
   }
 }
 
-document.getElementById('openSidebar').addEventListener('click', () => toggleSidebar(true));
-document.getElementById('closeSidebar').addEventListener('click', () => toggleSidebar(false));
+sidebarTrigger.addEventListener('click', () => toggleSidebar(true));
+sidebarClose.addEventListener('click', () => toggleSidebar(false));
 sidebarOverlay.addEventListener('click', () => toggleSidebar(false));
+
+// Escape closes the drawer, like the overlay and the close button.
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && sidebar.classList.contains('open')) toggleSidebar(false);
+});
 
 // Convert schedule times to the viewer's local timezone
 /* The schedule is written in the streamer's zone, so every visitor sees the
