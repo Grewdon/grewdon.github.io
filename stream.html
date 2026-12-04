@@ -508,13 +508,21 @@
     document.getElementById('year').textContent = new Date().getFullYear();
 
     // Convert times dynamically to viewer's local timezone
+    function getLocalTimeZoneAbbr(date) {
+      const tzPart = new Intl.DateTimeFormat(undefined, { timeZoneName: 'short' })
+        .formatToParts(date || new Date())
+        .find(part => part.type === 'timeZoneName');
+
+      if (tzPart && tzPart.value) return tzPart.value;
+      return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local Time';
+    }
+
     function updateScheduleTimes() {
-      const userTZ = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      const tzAbbr = new Date().toLocaleDateString('en-US', { timeZoneName: 'short' }).split(' ')[1] || userTZ;
+      const tzAbbr = getLocalTimeZoneAbbr();
       
       const tzBadge = document.getElementById('user-tz-label');
       if (tzBadge) {
-        tzBadge.textContent = `MST`;
+        tzBadge.textContent = tzAbbr;
       }
 
       const timeElements = document.querySelectorAll('.convert-time');
