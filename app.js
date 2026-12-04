@@ -1,5 +1,5 @@
-/* Shared behaviour for every page: footer year, mobile sidebar, particle canvas.
-   The schedule helpers are no-ops on pages that have no .convert-time elements. */
+/* Shared behaviour for every page: footer year, mobile sidebar, schedule
+   times and particle canvas. */
 document.getElementById('year').textContent = new Date().getFullYear();
 
 // Mobile Sidebar Toggles
@@ -20,7 +20,14 @@ document.getElementById('openSidebar').addEventListener('click', () => toggleSid
 document.getElementById('closeSidebar').addEventListener('click', () => toggleSidebar(false));
 sidebarOverlay.addEventListener('click', () => toggleSidebar(false));
 
-// Convert times dynamically to viewer's local timezone
+// Convert schedule times to the viewer's local timezone
+/* The schedule is written in the streamer's zone, so every visitor sees the
+   same instants on their own clock. Slots are marked up as
+     <span class="convert-time" data-time="HH:MM" data-day="0-6">11:00 PM</span>
+   where data-day is optional (0 = Sunday) and marks a weekly slot. Without
+   JavaScript the original text stays on the page. */
+const SCHEDULE_TIME_ZONE = 'America/Denver';
+
 function getLocalTimeZoneAbbr(date) {
   const tzPart = new Intl.DateTimeFormat(undefined, { timeZoneName: 'short' })
     .formatToParts(date || new Date())
@@ -30,27 +37,79 @@ function getLocalTimeZoneAbbr(date) {
   return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local Time';
 }
 
+/** Offset in ms between the wall clock in `zone` and UTC at that instant. */
+function zoneOffsetMs(date, zone) {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: zone,
+    hour12: false,
+    year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit'
+  }).formatToParts(date).reduce((acc, part) => {
+    if (part.type !== 'literal') acc[part.type] = Number(part.value);
+    return acc;
+  }, {});
+
+  const asUtc = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour % 24, parts.minute, parts.second);
+  return asUtc - Math.floor(date.getTime() / 1000) * 1000;
+}
+
+/** The instant at which `zone`'s clock reads the given wall time. */
+function wallTimeInZone(year, month, day, hours, minutes, zone) {
+  const wall = Date.UTC(year, month - 1, day, hours, minutes);
+  const firstGuess = wall - zoneOffsetMs(new Date(wall), zone);
+  // One refinement pass, because the offset differs either side of a DST change.
+  return new Date(wall - zoneOffsetMs(new Date(firstGuess), zone));
+}
+
+/** Today's date as `zone` sees it, so "today" means the streamer's today. */
+function datePartsInZone(date, zone) {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: zone, year: 'numeric', month: 'numeric', day: 'numeric'
+  }).formatToParts(date).reduce((acc, part) => {
+    if (part.type !== 'literal') acc[part.type] = Number(part.value);
+    return acc;
+  }, {});
+
+  return { year: parts.year, month: parts.month, day: parts.day };
+}
+
 function updateScheduleTimes() {
   const tzAbbr = getLocalTimeZoneAbbr();
-  
+
   const tzBadge = document.getElementById('user-tz-label');
   if (tzBadge) {
     tzBadge.textContent = tzAbbr;
   }
 
-  const timeElements = document.querySelectorAll('.convert-time');
-  timeElements.forEach(el => {
-    const utcTimeString = el.getAttribute('data-utc');
-    if (!utcTimeString) return;
+  const now = new Date();
+  const sourceToday = datePartsInZone(now, SCHEDULE_TIME_ZONE);
+  const sourceWeekday = new Date(Date.UTC(sourceToday.year, sourceToday.month - 1, sourceToday.day)).getUTCDay();
 
-    const [hours, minutes] = utcTimeString.split(':').map(Number);
-    const dayOffset = parseInt(el.getAttribute('data-day-offset') || '0', 10);
+  document.querySelectorAll('.convert-time').forEach(el => {
+    const wallTime = el.getAttribute('data-time');
+    if (!wallTime) return;
 
-    const now = new Date();
-    const utcDate = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + dayOffset, hours, minutes));
+    const [hours, minutes] = wallTime.split(':').map(Number);
+    const slotWeekday = el.hasAttribute('data-day') ? Number(el.getAttribute('data-day')) : null;
+    const daysAhead = slotWeekday === null ? 0 : (slotWeekday - sourceWeekday + 7) % 7;
 
-    const localTimeStr = utcDate.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-    el.textContent = `${localTimeStr} (${tzAbbr})`;
+    // Use the date this slot next happens on, so the DST offset is the right one.
+    const when = wallTimeInZone(
+      sourceToday.year, sourceToday.month, sourceToday.day + daysAhead,
+      hours, minutes, SCHEDULE_TIME_ZONE
+    );
+
+    let text = when.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+
+    // Viewers far from the streamer can land on a different weekday.
+    if (slotWeekday !== null) {
+      const localWeekday = new Date(when.getFullYear(), when.getMonth(), when.getDate()).getDay();
+      if (localWeekday !== slotWeekday) {
+        text = `${when.toLocaleDateString([], { weekday: 'short' })} ${text}`;
+      }
+    }
+
+    el.textContent = text;
   });
 }
 
